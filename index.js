@@ -4584,6 +4584,7 @@ app.get('/api/v1/get/account/:userid', async function(req, res) {
         }, null, 4) + '\n');
         con.query(`UPDATE apikeys SET uses=uses+1, lastusedip="${ip}", lastuseddate="${await utils.getDate()}" WHERE apikey="${req.headers.authorization}"`, async (err, row) => {
             if(err) throw err;
+            row = row.map(({ password, ...rest }) => rest);
             // ACTUAL API RESPONSE HERE
             // ACTUAL API RESPONSE HERE
             // ACTUAL API RESPONSE HERE
